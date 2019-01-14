@@ -82,7 +82,7 @@ $accessKey和$secretKey通过开通API获得
 
 ```
 假设有一个调用请求，其中，
-$accesskey : zhangsan，$secretkey : zhangsan
+$accesskey : zhangsan，$secretkey : zhangsan，TargetCompID : SERVERTARGET
 
 Logon请求参数如下:
 "MsgSeqNum" -> "1"
