@@ -444,7 +444,9 @@ ExecutionReport
 ```
 
 各种原因失败时响应参数 Text 中取值：
+
 | 异常text             | 异常描述     |
 | ------------------ | -------- |
 | order no not exist | 未完成订单不存在 |
+
 
