@@ -43,7 +43,7 @@ Exchange API 是交易所面向外部开发者提供的开发接口。
    ConnectionType=initiator
    BeginString=FIX.4.4
    SocketConnectHost=api-fix-premium.coinsuper.com
-   SocketConnectPort=9881
+   SocketConnectPort=1443
    TargetCompID=COINSUPER
    HeartBtInt=30
    1.2响应参数：
