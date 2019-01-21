@@ -76,7 +76,7 @@ SenderCompID=$accessKey；
 $accessKey和$secretKey通过开通API获得
 ```
 
-[开通API](https://www.coinsuper.com/setting/apiCenter)
+[开通API](https://premium-exp.coinsuper.com)
 
 #####  签名生成方法示例 
 
