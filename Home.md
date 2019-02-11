@@ -22,6 +22,7 @@ Exchange API 是交易所面向外部开发者提供的开发接口。
 
 - 接口访问地址：api-fix-premium.coinsuper.com
 - 接口访问端口：1443
+- 接口访问协议：TCP(SSL)
 
 #### 接口规则
 
@@ -40,10 +41,7 @@ Exchange API 是交易所面向外部开发者提供的开发接口。
 1. 参数说明：
    1.1请求参数：
    客户端固定参数：
-   ConnectionType=initiator
    BeginString=FIX.4.4
-   SocketConnectHost=api-fix-premium.coinsuper.com
-   SocketConnectPort=1443
    TargetCompID=COINSUPER
    HeartBtInt=30
    1.2响应参数：
@@ -101,6 +99,20 @@ signValue = md5(string);
 8=FIX.4.49=11735=A34=149=zhangsan52=20181228-13:26:54.49756=SERVERTARGET95=3296=74c544ec967aae34fe84a30bae59520798=0108=3010=188
 ```
 
+#### FIX请求标准消息头
+
+注：每个接口请求必须传递的消息参数，具体使用方式请参考下方接口定义及请求示例
+
+| 字段名          | 字段Code | 填写类型 | 描述                            |
+| ------------ | ------ | ---- | ----------------------------- |
+| BeginString  | 8      | 必填   | FIX协议版本(固定值：FIX.4.4)          |
+| BodyLength   | 9      | 必填   | 消息长度的字节数. 永远在整条消息的第二个字段(不加密). |
+| MsgType      | 35     | 必填   | 请求消息类型                        |
+| MsgSeqNum    | 34     | 必填   | 整型消息序列号.                      |
+| SenderCompID | 49     | 必填   | $accesskey，通过开通API获得          |
+| SendingTime  | 52     | 必填   | 请求发送时间(UTC时间)                 |
+| TargetCompID | 56     | 必填   | 服务端标识符，请参考上方[登录签名描述]          |
+
 ####  全局通用异常信息 
 
 | 异常text                       | 异常描述                           |
@@ -132,7 +144,7 @@ signValue = md5(string);
 请求MsgType:
 
 ```
-Logon
+Logon(A)
 ```
 
 接口请求参数:
@@ -149,7 +161,7 @@ Logon
 响应MsgType：
 
 ```
-Logon
+Logon(A)
 ```
 
 响应参数:
@@ -185,7 +197,7 @@ Logon
 请求MsgType:
 
 ```
-Logout
+Logout(5)
 ```
 
 接口请求参数:
@@ -195,7 +207,7 @@ Logout
 响应MsgType：
 
 ```
-Logout
+Logout(5)
 ```
 
 响应参数:
@@ -220,12 +232,12 @@ Logout
 
 功能描述: 
 
-心跳请求，固定时间发送，用于维持会话长连接
+心跳请求，固定时间发送，用于维持会话长连接，服务端30秒内仅会响应一次
 
 请求MsgType:
 
 ```
-Heartbeat
+Heartbeat(0)
 ```
 
 接口请求参数:
@@ -235,7 +247,7 @@ Heartbeat
 响应MsgType:
 
 ```
-Heartbeat
+Heartbeat(0)
 ```
 
 响应参数:
@@ -267,7 +279,7 @@ Heartbeat
 请求MsgType:
 
 ```
-NewOrderSingle
+NewOrderSingle(D)
 ```
 
 接口请求参数:
@@ -300,18 +312,18 @@ BTC/USD交易对，OrderQty和Amount使用举例：
 响应MsgType：
 
 ```
-ExecutionReport
+ExecutionReport(8)
 ```
 
 响应参数:
 
-| 字段名          | 描述              |
-| ------------ | --------------- |
-| ClOrdID      | 客户端自定义的订单ID     |
-| OrderID      | 服务端生成的订单ID      |
-| ExecType     | 执行结果(固定为NEW)    |
-| OrdStatus    | 委托状态(固定为NEW)    |
-| TransactTime | 响应消息发送时间(UTC时间) |
+| 字段名          | 字段Code | 描述              |
+| ------------ | ------ | --------------- |
+| ClOrdID      | 11     | 客户端自定义的订单ID     |
+| OrderID      | 37     | 服务端生成的订单ID      |
+| ExecType     | 150    | 执行结果(固定为NEW)    |
+| OrdStatus    | 39     | 委托状态(固定为NEW)    |
+| TransactTime | 60     | 响应消息发送时间(UTC时间) |
 
 请求示例：  
 
@@ -345,7 +357,7 @@ ExecutionReport
 请求MsgType:
 
 ```
-OrderCancelRequest
+OrderCancelRequest(F)
 ```
 
 接口请求参数:
@@ -357,7 +369,7 @@ OrderCancelRequest
 响应MsgType：
 
 ```
-ExecutionReport
+ExecutionReport(8)
 ```
 
 响应参数:
@@ -402,7 +414,7 @@ ExecutionReport
 请求MsgType:
 
 ```
-OrderStatusRequest
+OrderStatusRequest(H)
 ```
 
 接口请求参数:
@@ -414,7 +426,7 @@ OrderStatusRequest
 响应MsgType:
 
 ```
-ExecutionReport
+ExecutionReport(8)
 ```
 
 响应参数:
