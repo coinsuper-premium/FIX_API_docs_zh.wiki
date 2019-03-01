@@ -20,7 +20,7 @@ Exchange API 是交易所面向外部开发者提供的开发接口。
 
 #### 接口访问地址信息
 
-- 接口访问地址：api-fix-premium.coinsuper.com
+- 接口访问地址：api-fix.premium.coinsuper.com
 - 接口访问端口：1443
 - 接口访问协议：TCP(SSL)
 
